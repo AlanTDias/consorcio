@@ -106,7 +106,10 @@ export function gerarPdfProposta({ proposta, cliente, vendedor, config, resultad
     ...comum,
     startY: ultimaPosicao(doc, 54) + 6,
     head: [['Simulação', '']],
-    body: [...resumo, ...linhasDetalhamento(p, resultado)],
+    body: [
+      ...resumo,
+      ...linhasDetalhamento(p, resultado).filter(([rotulo]) => rotulo !== 'Carta de crédito'),
+    ],
     columnStyles: { 0: { cellWidth: 95 }, 1: { halign: 'right' } },
   })
 

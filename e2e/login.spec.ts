@@ -13,8 +13,9 @@ async function entrar(page: Page, email: string, lembrar = false) {
 }
 
 async function abrirMenu(page: Page) {
-  const botao = page.getByRole('button', { name: 'Abrir menu' })
-  if (await botao.isVisible()) await botao.click()
+  if ((page.viewportSize()?.width ?? 1366) <= 900) {
+    await page.getByRole('button', { name: 'Abrir menu' }).click()
+  }
 }
 
 test.describe('login de demonstração', () => {
